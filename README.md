@@ -21,8 +21,12 @@
 </div>
 
 > ### 👨‍🏫 For the examiner: quick login
-> 1. Import `database/schema.sql` in phpMyAdmin, then open **http://localhost/bloodlink/** ([full setup steps](#-installation-xampp)).
-> 2. Click **Login** and use:
+> **Only XAMPP is needed.** Nothing else to install. 📘 **[Step-by-step setup & login guide (with troubleshooting)](docs/SETUP_GUIDE.md)**
+>
+> 1. Install [XAMPP](https://www.apachefriends.org/download.html), start **Apache** and **MySQL**, copy this folder to `C:\xampp\htdocs\bloodlink`.
+> 2. Open **http://localhost/phpmyadmin** → **Import** → `database/schema.sql` → **Import**.
+> 3. Open **http://localhost/bloodlink/** → **Login**.
+> 4. Use one of these accounts:
 >
 > | Email | Password | Role in the demo |
 > |---|---|---|
@@ -277,6 +281,7 @@ bloodlink/
 ├── docs/
 │   ├── ER_Diagram.png     ER diagram (also .svg)
 │   ├── ER_Diagram.md      Mermaid source, relationships, normalization
+│   ├── SETUP_GUIDE.md     step-by-step install, login, test checklist, troubleshooting
 │   └── screenshots/       16 screenshots of the running app
 │
 ├── tests/
@@ -290,7 +295,20 @@ bloodlink/
 
 ## 🚀 Installation (XAMPP)
 
-> Needs **XAMPP** with PHP 8.0 or newer (any current XAMPP).
+> 📘 New to XAMPP? Follow the **[detailed setup & login guide](docs/SETUP_GUIDE.md)**. It has every click, a 5-minute checklist to test each requirement, and a troubleshooting table.
+
+### What to install
+
+| Software | Required | Link |
+|---|:---:|---|
+| **XAMPP** (Apache + PHP 8 + MySQL + phpMyAdmin, all in one) | ✅ | https://www.apachefriends.org/download.html |
+| A web browser | ✅ | Chrome / Edge / Firefox |
+| Git | optional | only to `git clone` (or use **Download ZIP**) |
+| Python 3 | optional | only to run the automated tests |
+
+No Composer, Node.js or framework is needed.
+
+### Steps
 
 **1. Get the code**
 
