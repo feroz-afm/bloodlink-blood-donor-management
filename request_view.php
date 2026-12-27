@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
     <?php if ($isOwner): ?>
       <div class="btn-row">
         <a class="btn btn-outline" href="request_form.php?id=<?= (int) $r['id'] ?>">Edit request</a>
-        <form method="post" action="request_delete.php" class="inline" data-confirm="Delete this request permanently?">
+        <form method="post" action="actions/request_delete.php" class="inline" data-confirm="Delete this request permanently?">
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
           <button class="btn btn-danger">Delete</button>
         </form>
@@ -78,12 +78,12 @@ require __DIR__ . '/includes/header.php';
       <p><a class="btn btn-block" href="login.php?next=<?= urlencode('request_view.php?id=' . $r['id']) ?>">Log in to respond</a></p>
     <?php elseif (!$isOwner && $r['status'] === 'Open'): ?>
       <?php if ($myResponse): ?>
-        <form method="post" action="respond.php" data-confirm="Withdraw your offer?">
+        <form method="post" action="actions/respond.php" data-confirm="Withdraw your offer?">
           <?= csrf_field() ?><input type="hidden" name="request_id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="action" value="withdraw">
           <button class="btn btn-outline btn-block">Withdraw my offer</button>
         </form>
       <?php else: ?>
-        <form method="post" action="respond.php" class="form">
+        <form method="post" action="actions/respond.php" class="form">
           <?= csrf_field() ?><input type="hidden" name="request_id" value="<?= (int) $r['id'] ?>"><input type="hidden" name="action" value="offer">
           <?php if ($me['blood_group'] !== $r['blood_group']): ?>
             <p class="warn small">Your blood group (<?= e($me['blood_group']) ?>) is different from the requested group.</p>

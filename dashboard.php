@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
         <td class="actions">
           <a href="request_view.php?id=<?= (int) $r['id'] ?>">View</a>
           <a href="request_form.php?id=<?= (int) $r['id'] ?>">Edit</a>
-          <form method="post" action="request_delete.php" class="inline" data-confirm="Delete this request permanently?">
+          <form method="post" action="actions/request_delete.php" class="inline" data-confirm="Delete this request permanently?">
             <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
             <button class="link-btn danger">Delete</button>
           </form>

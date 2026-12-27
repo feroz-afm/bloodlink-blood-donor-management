@@ -1,10 +1,10 @@
 <?php
 // Delete a blood request (owner only, POST + CSRF)
-require_once __DIR__ . '/includes/functions.php';
-$me = require_login();
+require_once __DIR__ . '/../includes/functions.php';
+$me = require_login('../');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('dashboard.php');
+    redirect('../dashboard.php');
 }
 check_csrf();
 
@@ -17,4 +17,4 @@ if ($st->rowCount()) {
 } else {
     flash('danger', 'You can only delete your own requests.');
 }
-redirect('dashboard.php');
+redirect('../dashboard.php');

@@ -27,7 +27,7 @@ $nav = function (string $file, string $label) use ($page) {
         <?= $nav('dashboard.php', 'Dashboard') ?>
         <?= $nav('profile.php', 'Profile') ?>
         <a href="request_form.php" class="btn btn-sm">+ New Request</a>
-        <form method="post" action="logout.php" class="inline"><?= csrf_field() ?><button class="link-btn">Logout</button></form>
+        <form method="post" action="actions/logout.php" class="inline"><?= csrf_field() ?><button class="link-btn">Logout</button></form>
       <?php else: ?>
         <?= $nav('login.php', 'Login') ?>
         <a href="register.php" class="btn btn-sm">Register</a>

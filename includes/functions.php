@@ -86,12 +86,12 @@ function current_user(): ?array
     return $user;
 }
 
-function require_login(): array
+function require_login(string $root = ''): array
 {
     $u = current_user();
     if (!$u) {
         flash('warning', 'Please log in first.');
-        redirect('login.php?next=' . urlencode(basename($_SERVER['REQUEST_URI'] ?? 'dashboard.php')));
+        redirect($root . 'login.php?next=' . urlencode($root === '' ? basename($_SERVER['REQUEST_URI'] ?? 'dashboard.php') : 'dashboard.php'));
     }
     return $u;
 }

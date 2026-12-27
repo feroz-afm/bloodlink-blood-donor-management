@@ -1,10 +1,10 @@
 <?php
 // A donor offers to donate for a request, or withdraws the offer
-require_once __DIR__ . '/includes/functions.php';
-$me = require_login();
+require_once __DIR__ . '/../includes/functions.php';
+$me = require_login('../');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    redirect('requests.php');
+    redirect('../requests.php');
 }
 check_csrf();
 
@@ -16,7 +16,7 @@ $st->execute([$requestId]);
 $r = $st->fetch();
 if (!$r) {
     flash('danger', 'Request not found.');
-    redirect('requests.php');
+    redirect('../requests.php');
 }
 
 if ($action === 'offer') {
@@ -41,4 +41,4 @@ if ($action === 'offer') {
     $st->execute([$requestId, $me['id']]);
     flash('info', 'Your offer was withdrawn.');
 }
-redirect('request_view.php?id=' . $requestId);
+redirect('../request_view.php?id=' . $requestId);
